@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhinav Negi</title>
-<meta name="description" content="Postgrad with skills in cloud-native and backend development. Looking for backend, cloud and DevOps roles.">
+<meta name="description" content="Go developer into backend, cloud and infrastructure. Projects on AWS and Kubernetes, a home lab, and open-source contributions.">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,25 +17,28 @@
 </script>
 <style>
 :root{
-  --bg:#060506; --fg:#fbf7ef; --muted:#c2bcb1; --line:rgba(255,255,255,.18); --card:rgba(16,12,12,.62);
-  --o:rgba(255,128,32,.2); --r:rgba(230,45,36,.19); --halo:rgba(255,100,30,.15); --deep:rgba(170,22,22,.12); --grain:.08;
-  --g0:rgba(255,255,255,.08); --g1:#5c2a1c; --g2:#a2441f; --g3:#e8641f; --g4:#ffb067;
-  --serif:'Instrument Serif',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --bg:#090909;--card:#171311;--fg:#F5F1EB;--muted:#BDB2A8;--accent:#E87535;--accent2:#A83F29;--line:rgba(255,255,255,.12);
+  --soft:rgba(232,117,53,.16);--glow1:rgba(232,117,53,.17);--glow2:rgba(168,63,41,.2);--grain:.07;
+  --g0:rgba(255,255,255,.08);--g1:#4a2518;--g2:#8f3d20;--g3:#E87535;--g4:#ffa464;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 :root[data-theme=light]{
-  --bg:#fbf4ea; --fg:#140e0b; --muted:#4d443c; --line:rgba(20,10,0,.2); --card:rgba(255,250,242,.7);
-  --o:rgba(255,132,44,.34); --r:rgba(235,58,44,.26); --halo:rgba(255,128,56,.34); --deep:rgba(235,70,50,.2); --grain:.12;
-  --g0:rgba(0,0,0,.07); --g1:#ffd9b8; --g2:#ffa860; --g3:#e8641f; --g4:#a82a0c;
+  --bg:#F8F4EE;--card:#EFE6DC;--fg:#211812;--muted:#65564C;--accent:#C85B28;--accent2:#A83F29;--line:rgba(33,24,18,.12);
+  --soft:rgba(200,91,40,.14);--glow1:rgba(255,170,120,.42);--glow2:rgba(190,100,70,.22);--grain:.1;
+  --g0:rgba(33,24,18,.08);--g1:#f3cdb4;--g2:#e9a37a;--g3:#C85B28;--g4:#8f3a14;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{background:var(--bg);color:var(--fg);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-/* background effect: soft glows + film grain, recoloured per theme */
-html::before{content:"";position:fixed;inset:-6%;z-index:-3;pointer-events:none;background:conic-gradient(from 0deg at 50% -6%,transparent 0deg,transparent 145deg,var(--r) 151deg,transparent 157deg,transparent 153deg,var(--o) 160deg,transparent 167deg,transparent 164deg,var(--r) 169deg,transparent 174deg,transparent 170deg,var(--o) 176deg,transparent 182deg,transparent 178deg,var(--r) 184deg,transparent 190deg,transparent 186deg,var(--o) 191deg,transparent 196deg,transparent 193deg,var(--r) 200deg,transparent 207deg,transparent 203deg,var(--o) 209deg,transparent 215deg,transparent 213deg,var(--r) 218deg,transparent 223deg,transparent 360deg);filter:blur(16px);
-  -webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 25%,transparent 62%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.6) 25%,transparent 62%)}
-body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
-  background:radial-gradient(ellipse 38% 26% at 50% 44%,var(--halo),transparent 100%),
-             radial-gradient(ellipse 62% 46% at 50% 48%,var(--deep),transparent 100%)}
+body{position:relative;isolation:isolate;background:var(--bg);color:var(--fg);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+
+body::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55vw 40vh at 50% 0%,var(--glow1),transparent 100%),
+    radial-gradient(ellipse 40vw 32vh at 82% 6vh,var(--glow2),transparent 100%),
+    radial-gradient(ellipse 38vw 28vh at 12% 10vh,var(--glow2),transparent 100%),
+    radial-gradient(ellipse 55vw 40vh at 50% 100%,var(--glow1),transparent 100%),
+    radial-gradient(ellipse 40vw 32vh at 82% calc(100% - 6vh),var(--glow2),transparent 100%),
+    radial-gradient(ellipse 38vw 28vh at 12% calc(100% - 10vh),var(--glow2),transparent 100%)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
@@ -43,114 +46,107 @@ main{max-width:680px;margin:0 auto;padding:96px 24px 140px}
 section{margin-top:84px}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
 h1{font-size:clamp(48px,9vw,68px)}
-h1 em,.lead em{color:var(--muted)}
-.lead{font-family:var(--serif);font-size:clamp(26px,5vw,34px);color:var(--fg);margin-top:8px;line-height:1.2}
 h2{font-size:34px;margin-bottom:20px}
+.lead{font-family:var(--serif);font-size:clamp(26px,5vw,34px);margin-top:8px;line-height:1.2}
+.lead em{color:var(--muted)}
 p{color:var(--muted);margin-bottom:14px}
 p strong{color:var(--fg);font-weight:500}
 .hero{display:flex;gap:28px;align-items:center;justify-content:space-between}
-.avatar{flex:none;width:112px;height:112px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
-  font:italic 44px var(--serif);background:var(--card);backdrop-filter:blur(8px)}
-.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.proj{display:block;text-decoration:none;padding:20px 22px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);backdrop-filter:blur(8px);transition:border-color .2s,transform .2s}
-.proj:hover,.proj:focus-visible{border-color:var(--muted);transform:translateY(-2px)}
+.intro{margin-top:16px;max-width:520px}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.avatar{flex:none;width:112px;height:112px;border-radius:50%;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:var(--g0)}
+a.chip{text-decoration:none;color:var(--fg);padding:5px 15px;transition:border-color .2s}a.chip:hover,button.chip:hover{border-color:var(--muted)}
+button.chip{cursor:pointer;color:var(--fg);font-family:var(--sans)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#skills .chip{background:var(--card)}
+code{font:13px var(--mono);background:var(--g0);padding:2px 6px;border-radius:6px;color:var(--fg)}
+/* cards */
+.proj{display:block;text-decoration:none;padding:20px 22px;margin-bottom:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:border-color .2s,transform .2s}
+a.proj:hover,a.proj:focus-visible{border-color:var(--muted);transform:translateY(-2px)}
 .proj h3{font-size:26px;display:flex;justify-content:space-between;gap:12px}
 .proj h3 span{font:14px var(--sans);color:var(--muted)}
 .proj p{margin:6px 0 0;font-size:15px}
-.skills dl{display:grid;grid-template-columns:120px 1fr;gap:14px 20px;border-top:1px solid var(--line);padding-top:18px}
-.skills dt{color:var(--muted);font-size:15px;padding-top:4px}
-.skills dd{display:flex;flex-wrap:wrap;gap:8px}
-.skills dd.cloud{flex-direction:column;gap:8px}.sub{color:var(--fg);font-size:15px}.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:4px 13px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:var(--card)}
-.inner{width:max-content}
-#months{position:relative;height:18px;margin-bottom:4px;font-size:12px;color:var(--muted)}
-#months span{position:absolute;top:0}
-#total{margin:12px 0 6px}#total strong{color:var(--fg);font-weight:500}
-.oss-h{font-size:26px;margin:44px 0 14px}
-#graph{overflow-x:auto;padding-bottom:8px}
+.proj .demo{font-size:14px;margin-top:10px}.proj .demo b{color:var(--fg);font-weight:500}
+.proj .chips{margin-top:14px}.proj .chip{font-size:13px;padding:2px 11px}
+h3.sub{font-size:26px;margin:40px 0 14px}
+/* CHANGES MADE: .card wraps the home lab section. Same look as a project card, without the hover lift. */
+.card{padding:22px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.card > :last-child{margin-bottom:0}
+.card h3.sub{margin:26px 0 12px}
+.card .diagram{background:var(--g0);margin:8px 0 0}
+
+/* home lab card */
+.lab p{margin:0 0 14px;font-size:15px}.lab p:last-child{margin-bottom:0}
+.lab .diagram{background:var(--bg);margin:16px 0 4px}
+.lab h3.sub{display:block;font-size:22px;margin:22px 0 10px}
+.lab .bullets{font-size:15px;margin:0 0 16px}
+.lab a{text-underline-offset:4px}
+/* key-value rows (skills, home lab) */
+.kv{display:grid;grid-template-columns:150px 1fr;gap:14px 20px;border-top:1px solid var(--line);padding-top:18px}
+.kv dt{color:var(--muted);font-size:15px;padding-top:4px}.kv dd{color:var(--fg);padding-top:4px}.kv dd.chips{padding-top:0}
+.kv .chip{background:var(--card)}
+.diagram{font:13px/1.6 var(--mono);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;margin:6px 0 18px}
+.bullets{padding-left:20px;color:var(--muted);margin-bottom:14px}.bullets li{margin-bottom:4px}
+/* CLI terminal: dark surface in both themes */
+#cli{margin-top:56px}
+.term{border:1px solid var(--line);border-radius:14px;background:#0d0b0a;color:#f5f1eb;overflow:hidden;font:14px/1.65 var(--mono);box-shadow:0 0 70px -28px var(--accent)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.12);color:#a89d93;font-size:13px}
+.term-bar i{width:10px;height:10px;border-radius:50%;border:1px solid #a89d93;opacity:.7}
+.term-bar b{font-weight:400;margin-left:8px}
+.term-out{height:340px;overflow-y:auto;padding:14px;white-space:pre-wrap;word-break:break-word}
+.term-out .dim{color:#a89d93}.term-out .err{color:#ff6b6b}.term-out a{color:#E87535;text-underline-offset:3px}
+.ps{color:#E87535}
+.term-in{display:flex;align-items:center;gap:8px;padding:11px 14px;border-top:1px solid rgba(255,255,255,.12);cursor:text}
+.term-in input{flex:1;min-width:0;background:none;border:0;outline:none;color:#f5f1eb;font:inherit;font-size:16px;caret-color:#E87535}
+.term-in:focus-within{box-shadow:inset 0 0 0 1px #E87535}
+.term-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+/* GitHub graph */
+#graph{overflow-x:auto;padding-bottom:8px}.inner{width:max-content}
+#months{position:relative;height:18px;margin-bottom:4px;font-size:12px;color:var(--muted)}#months span{position:absolute;top:0}
 #cells{display:grid;grid-template-rows:repeat(7,11px);grid-auto-flow:column;grid-auto-columns:11px;gap:3px;width:max-content}
 #cells i{border-radius:2px;background:var(--g0)}
-#cells i[data-l="1"]{background:var(--g1)}#cells i[data-l="2"]{background:var(--g2)}
-#cells i[data-l="3"]{background:var(--g3)}#cells i[data-l="4"]{background:var(--g4)}
+#cells i[data-l="1"]{background:var(--g1)}#cells i[data-l="2"]{background:var(--g2)}#cells i[data-l="3"]{background:var(--g3)}#cells i[data-l="4"]{background:var(--g4)}
+#total{margin:12px 0 6px}#total strong{color:var(--fg);font-weight:500}
+/* contact */
 .links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:18px}
 .links a{color:var(--muted);text-underline-offset:4px}.links a:hover{color:var(--fg)}
-.mail{font:32px var(--serif);text-decoration:none;border-bottom:1px solid var(--line)}
-.mail:hover{border-color:var(--fg)}
+.mail{font:32px var(--serif);text-decoration:none;border-bottom:1px solid var(--line)}.mail:hover{border-color:var(--fg)}
 footer{margin-top:72px;color:var(--muted);font-size:14px}
-/* CLI terminal */
-.term{border:1px solid var(--line);border-radius:14px;background:var(--card);backdrop-filter:blur(8px);overflow:hidden;font:14px/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
-.term-bar i{width:10px;height:10px;border-radius:50%;border:1px solid var(--muted);opacity:.7}
-.term-bar b{font-weight:400;margin-left:8px}
-.term-out{height:300px;overflow-y:auto;padding:14px;white-space:pre-wrap;word-break:break-word;color:var(--fg)}
-.term-out .dim{color:var(--muted)}.term-out .err{color:#e5484d}
-.term-out a{color:var(--g4);text-underline-offset:3px}
-.ps{color:var(--g4)}
-.term-in{display:flex;align-items:center;gap:8px;padding:11px 14px;border-top:1px solid var(--line);cursor:text}
-.term-in input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--fg);font:inherit;font-size:16px;caret-color:var(--g4)}
-.term-in:focus-within{box-shadow:inset 0 0 0 1px var(--g3)}
-.term-btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-button.chip{cursor:pointer;color:var(--fg);font-family:var(--sans)}button.chip:hover{border-color:var(--muted)}
-.term-hint code,#cli code{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--g0);padding:2px 6px;border-radius:6px;color:var(--fg)}
 /* floating nav */
-nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10;display:flex;gap:2px;align-items:center;
-  padding:6px;border:1px solid var(--line);border-radius:99px;background:var(--card);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
-  max-width:calc(100vw - 16px)}
-nav a,nav button{display:grid;place-items:center;width:42px;height:38px;color:var(--muted);text-decoration:none;padding:0;border-radius:99px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+nav{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:10;display:flex;gap:2px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);max-width:calc(100vw - 16px)}
+nav a,nav button{position:relative;display:grid;place-items:center;width:42px;height:38px;color:var(--muted);text-decoration:none;padding:0;border-radius:99px;border:0;background:none;cursor:pointer;transition:color .2s,background .2s}
 nav a:hover,nav button:hover{color:var(--fg);background:var(--g0)}
-nav a,nav button{position:relative}
+nav a.on{color:var(--accent);background:var(--soft)}
 nav [data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 16px);left:50%;transform:translate(-50%,4px);padding:5px 11px;border-radius:8px;background:var(--fg);color:var(--bg);font:500 12px/1.4 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
 nav [data-tip]:hover::after,nav [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}
-@media(max-width:420px){nav a,nav button{width:36px}}
 nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.moon{display:none}[data-theme=light] .moon{display:block}[data-theme=light] .sunic{display:none}
 nav i{width:1px;height:18px;background:var(--line);margin:0 4px;flex:none}
-:focus-visible{outline:2px solid var(--g3);outline-offset:2px}
-/* one load-in moment: the hero */
+.moon{display:none}[data-theme=light] .moon{display:block}[data-theme=light] .sunic{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .hero>*{animation:in .8s cubic-bezier(.2,.7,.2,1) both}.hero>:nth-child(2){animation-delay:.12s}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
-@media(max-width:520px){.hero{flex-direction:column-reverse;align-items:flex-start}.skills dl{grid-template-columns:1fr;gap:6px}.skills dd{margin-bottom:10px}}
+@media(max-width:520px){.hero{flex-direction:column-reverse;align-items:flex-start}.kv{grid-template-columns:1fr;gap:4px}.kv dd{margin-bottom:12px}}
+@media(max-width:420px){nav a,nav button{width:36px}}
 </style>
 </head>
 <body>
-<main id="home">
-  <div class="hero">
-    <div>
-      <h1>I’m Abhinav Negi.</h1>
-      <p class="lead">A Recent Postgrad in <em>computer application.</em></p>
+<main>
+  <section id="home" style="margin-top:0">
+    <div class="hero">
+      <div>
+        <h1>I’m Abhinav Negi.</h1>
+        <p class="lead">Backend development, <em>cloud-native systems and infrastructure.</em></p>
+        <p class="intro">I enjoy working across the tech that makes software run: building backend services, deploying applications on cloud platforms, and understanding the infrastructure underneath. Outside of projects, I spend time building my own lab, experimenting with Kubernetes and figuring out why things break.</p>
+        <div class="hero-links">
+          <a class="chip" href="https://github.com/08abhinav" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="chip" href="resume.pdf" download="Abhinav_Resume.pdf">Resume ↓</a>
+        </div>
+      </div>
+      <div class="avatar"><img src="profile_pic2.jpeg" alt="Abhinav Negi"></div>
     </div>
-    <!-- replace the letter with <img src="avatar.jpg" alt="Abhinav Negi"> when you have a photo -->
-    <div class="avatar" aria-hidden="true"><img src="profile_pic2.jpeg" alt="Abhinav Negi"></div>
-  </div>
-
-  <section id="about">
-    <h2>About me</h2>
-    <p>I’m a postgrad focused on <strong>backend and cloud-native engineering</strong>. I like to break things, then build them back better, and I go deep on a concept until I understand why it works, not just how to use it.</p>
-    <p>I’ve built projects that taught me what it takes to ship real software: picking the right tools, wiring them together, and keeping them running.</p>
-    <p>I like taking ownership and seeing things through. I learn fast, spot patterns, and break complex concepts into small blocks that anyone on the team can follow.</p>
-  </section>
-
-  <section id="projects">
-    <h2>Projects</h2>
-    <a class="proj" href="https://github.com/08abhinav/croplink" target="_blank" rel="noopener">
-      <h3>Croplink <span>GitHub ↗</span></h3>
-      <p>CropLink is a full-stack URL shortener that enables users to create custom short links, manage them through a dashboard, and monitor click analytics in real time using a modern Go and React stack.</p>
-    </a>
-    <a class="proj" href="https://github.com/08abhinav/ragify" target="_blank" rel="noopener">
-      <h3>Ragify <span>GitHub ↗</span></h3>
-      <p>Multi-Source RAG App Upload PDFs, DOCX, CSV files and get AI-powered answers directly from your data. Built with Retrieval-Augmented Generation (RAG), this app enables seamless question-answering across multiple data sources with high accuracy.</p>
-    </a>
-  </section>
-
-  <section id="skills" class="skills">
-    <h2>Skills</h2>
-    <dl>
-      <dt>Programming</dt><dd><span class="chip">Go</span><span class="chip">JavaScript</span></dd>
-      <dt>Databases</dt><dd><span class="chip">MongoDB</span><span class="chip">PostgreSQL</span></dd>
-      <dt>Tools</dt><dd><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Linux</span><span class="chip">Bash</span><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Prometheus</span><span class="chip">Grafana</span></dd>
-      <dt>Cloud</dt><dd class="cloud"><span class="sub">AWS</span><div class="chips"><span class="chip">VPC</span><span class="chip">Subnet</span><span class="chip">IAM</span><span class="chip">EC2</span><span class="chip">S3</span><span class="chip">ECR</span><span class="chip">ECS</span><span class="chip">EKS</span><span class="chip">ALB</span><span class="chip">Aurora</span></div></dd>
-    </dl>
   </section>
 
   <section id="cli">
@@ -164,23 +160,90 @@ nav i{width:1px;height:18px;background:var(--line);margin:0 4px;flex:none}
       </label>
     </div>
     <div class="term-btns" aria-label="Quick commands">
-      <button class="chip" type="button" data-cmd="ping">ping</button><button class="chip" type="button" data-cmd="whoami">whoami</button><button class="chip" type="button" data-cmd="socials">socials</button><button class="chip" type="button" data-cmd="whereami">whereami</button><button class="chip" type="button" data-cmd="stack">stack</button><button class="chip" type="button" data-cmd="commands">commands</button><button class="chip" type="button" data-cmd="clear">clear</button>
+      <button class="chip" type="button" data-cmd="whoami">whoami</button><button class="chip" type="button" data-cmd="ping">ping</button><button class="chip" type="button" data-cmd="socials">socials</button><button class="chip" type="button" data-cmd="whereami">whereami</button><button class="chip" type="button" data-cmd="stack">stack</button><button class="chip" type="button" data-cmd="commands">commands</button><button class="chip" type="button" data-cmd="clear">clear</button>
     </div>
-    <p class="term-hint">Prefer curl? <code>curl "https://abhinavnegi.site/api/run?cmd=whoami"</code> &middot; Tab completes, &uarr; &darr; browse history.</p>
+    <p>Prefer curl? <code>curl "https://abhinavnegi.site/api/run?cmd=whoami"</code> &middot; Tab completes, &uarr; &darr; browse history.</p>
+  </section>
+
+  <!-- CHANGES MADE: the home lab content now sits inside a card (class="card"), like the project cards.
+       The heading stays outside the card. Text, learning bullets and the project link are updated. -->
+  <section id="homelab">
+    <h2>Currently building: my home lab</h2>
+    <div class="card">
+      <p>
+        I'm turning an old HP laptop into a small, bare-metal infrastructure
+        lab. Instead of relying entirely on cloud environments, I'm building
+        and managing my own infrastructure to understand what happens
+        underneath the applications we deploy.
+      </p>
+
+      <pre class="diagram" aria-label="Home lab architecture">HP laptop · Ubuntu host
+  └─ KVM / QEMU / libvirt ─── libvirt NAT network
+      └─ Ubuntu Server VMs
+          └─ containerd
+              └─ Kubernetes (kubeadm) ─── Flannel
+
+  Netdata ─ monitoring     Headlamp ─ cluster UI
+  Tailscale + SSH ─ remote access</pre>
+
+      <h3 class="sub">What I'm learning along the way</h3>
+
+      <ul class="bullets">
+        <li>Setting up and managing virtual machines on limited hardware</li>
+        <li>Understanding Linux networking and VM connectivity</li>
+        <li>Building a Kubernetes cluster using kubeadm</li>
+        <li>Troubleshooting CNI, pod networking and cluster components</li>
+        <li>Monitoring infrastructure and investigating failures</li>
+      </ul>
+
+      <p>
+        Every setup, experiment and troubleshooting lesson is documented
+        as part of the project.
+      </p>
+
+      <p>
+        <a href="https://github.com/08abhinav/homelab-infrastructure"
+          target="_blank"
+          rel="noopener">
+          Explore the project ↗
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <a class="proj" href="https://github.com/08abhinav/kubernetes-observability">
+      <h3>Kubernetes Observability <span>GitHub ↗</span></h3>
+      <p>Deploying and monitoring Kubernetes workloads on AWS, with the infrastructure defined as code.</p>
+      <p class="demo"><b>Shows:</b> infrastructure provisioning, Kubernetes deployment, monitoring and observability, Infrastructure as Code.</p>
+      <div class="chips"><span class="chip">AWS EKS</span><span class="chip">Terraform</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">ECR</span></div>
+    </a>
+    <a class="proj" href="https://github.com/08abhinav/croplink" target="_blank" rel="noopener">
+      <h3>CropLink <span>GitHub ↗</span></h3>
+      <p>A full-stack agricultural application that connects application development with cloud deployment.</p>
+      <p class="demo"><b>Shows:</b> backend and API development, database integration, frontend and backend integration, cloud deployment.</p>
+      <div class="chips"><span class="chip">Go</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">PostgreSQL</span><span class="chip">AWS EKS</span><span class="chip">Clerk</span></div>
+    </a>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="kv"><dt>Programming</dt><dd class="chips"><span class="chip">Go</span><span class="chip">JavaScript</span><span class="chip">Bash</span></dd><dt>Operating systems</dt><dd class="chips"><span class="chip">Linux</span><span class="chip">Ubuntu</span></dd><dt>Cloud</dt><dd class="chips"><span class="chip">AWS</span><span class="chip">EC2</span><span class="chip">EKS</span><span class="chip">IAM</span><span class="chip">ECR</span><span class="chip">S3</span></dd><dt>Containers</dt><dd class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">containerd</span></dd><dt>Infrastructure</dt><dd class="chips"><span class="chip">Terraform</span><span class="chip">KVM</span><span class="chip">QEMU</span><span class="chip">libvirt</span></dd><dt>Networking</dt><dd class="chips"><span class="chip">Nginx</span><span class="chip">SSH</span><span class="chip">Tailscale</span><span class="chip">UFW</span></dd><dt>Monitoring</dt><dd class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Netdata</span></dd><dt>Databases</dt><dd class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span></dd><dt>Tools</dt><dd class="chips"><span class="chip">Git</span><span class="chip">GitHub Actions</span></dd></dl>
   </section>
 
   <section id="github">
     <h2>GitHub</h2>
     <div id="graph"><div class="inner"><div id="months" aria-hidden="true"></div><div id="cells" aria-label="GitHub contribution graph"></div></div></div>
     <p id="total">Loading contributions…</p>
-    <p><a href="https://github.com/08abhinav" target="_blank" rel="noopener">View GitHub activity ↗</a></p>
-    <h3 class="oss-h">Open-source contributions</h3>
+    <p><a href="https://github.com/08abhinav" target="_blank" rel="noopener">View GitHub profile ↗</a></p>
+    <h3 class="sub">Open-source contributions</h3>
     <div id="oss"><p>Loading recent pull requests…</p></div>
   </section>
 
   <section id="contact">
     <h2>Contact</h2>
-    <p>I’m looking for <strong>backend, cloud and DevOps roles</strong> where I can work on cloud-native systems and keep learning from a strong team. If you’re hiring, or have a problem worth solving, email me.</p>
+    <p>Hiring for backend, cloud or DevOps, or want to work on something together? Email is the fastest way to reach me.</p>
     <a class="mail" href="mailto:abhinavnegi101@gmail.com">abhinavnegi101@gmail.com</a>
     <ul class="links">
       <li><a href="https://github.com/08abhinav" target="_blank" rel="noopener">GitHub</a></li>
@@ -196,8 +259,8 @@ nav i{width:1px;height:18px;background:var(--line);margin:0 4px;flex:none}
   <i></i>
   <a href="#projects" aria-label="Projects" data-tip="Projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></a>
   <a href="#github" aria-label="GitHub activity" data-tip="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+  <a href="https://medium.com/@abhinavnegi101" target="_blank" rel="noopener" aria-label="Medium" data-tip="Medium"><svg viewBox="0 0 24 24"><ellipse cx="7" cy="12" rx="4" ry="5"/><ellipse cx="15.5" cy="12" rx="2" ry="5"/><path d="M21 7v10"/></svg></a>
   <a href="https://linkedin.com/in/08abhinav" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 2a2 2 0 110 4 2 2 0 010-4z"/></svg></a>
-  <a href="#contact" aria-label="Contact" data-tip="Mail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
   <a href="resume.pdf" download="Abhinav_Resume.pdf" aria-label="Download resume" data-tip="Resume"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg></a>
   <i></i>
   <button id="theme" type="button" aria-label="Toggle theme" data-tip="Theme">
@@ -257,7 +320,7 @@ getJSON('contributions.json',8000)
     document.getElementById('graph').hidden=true;
   });
 
-// Open source: latest 3 pull requests to repos you don't own
+
 (function(){
   var box=document.getElementById('oss');
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -342,6 +405,20 @@ getJSON('contributions.json',8000)
   });
   add('Welcome. This terminal runs a CLI I wrote in Go with Cobra.','dim');
   add('Press Enter to run ping, or type commands to see everything.','dim');
+})();
+</script>
+<script>
+// highlight the nav icon for the section in view
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    links.forEach(function(a){a.classList.remove('on')});
+    if(map[e.target.id])map[e.target.id].classList.add('on');
+  })},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('main > section').forEach(function(s){io.observe(s)});
 })();
 </script>
 </body>
