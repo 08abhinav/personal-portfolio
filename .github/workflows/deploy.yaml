@@ -1,0 +1,105 @@
+name: Portfolio CI/CD
+
+on:
+  push:
+    branches:
+      - ci
+      - portfolio
+
+  pull_request:
+    branches:
+      - portfolio
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Portfolio
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html
+        run: |
+          if [ ! -s index.html ]; then
+            echo "index.html is missing or empty"
+            exit 1
+          fi
+
+          echo "index.html exists and is not empty"
+
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-frontend
+          path: index.html
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy to EC2
+    runs-on: ubuntu-latest
+    needs: validate
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/portfolio'
+
+    steps:
+      - name: Download deployment artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: portfolio-frontend
+          path: ./artifact
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.EC2_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/portfolio_deploy
+          chmod 600 ~/.ssh/portfolio_deploy
+
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Install rsync
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rsync
+
+      - name: Deploy index.html
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+        run: |
+          rsync -avz \
+            -e "ssh -i ~/.ssh/portfolio_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts" \
+            ./artifact/index.html \
+            "$EC2_USER@$EC2_HOST:/var/www/portfolio/index.html"
+
+      - name: Verify deployment
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+        run: |
+          LOCAL_SHA=$(sha256sum ./artifact/index.html | cut -d ' ' -f1)
+
+          REMOTE_SHA=$(ssh \
+            -i $HOME/.ssh/portfolio_deploy \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=~/.ssh/known_hosts \
+            "$EC2_USER@$EC2_HOST" \
+            'sha256sum /var/www/portfolio/index.html | cut -d " " -f1')
+
+          if [ "$LOCAL_SHA" != "$REMOTE_SHA" ]; then
+            echo "Deployment verification failed"
+            exit 1
+          fi
+
+          echo "Deployment successful!"
+          echo "SHA256: $REMOTE_SHA"
