@@ -54,8 +54,8 @@ p strong{color:var(--fg);font-weight:500}
 .hero{display:flex;gap:28px;align-items:center;justify-content:space-between}
 .intro{margin-top:16px;max-width:520px}
 .hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.avatar{flex:none;width:112px;height:112px;border-radius:50%;border:1px solid var(--line);overflow:hidden;background:var(--card)}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar{flex:none;align-self:flex-start;margin-top:6px;width:160px;height:160px;border-radius:22px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
 .chip{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;background:var(--g0)}
 a.chip{text-decoration:none;color:var(--fg);padding:5px 15px;transition:border-color .2s}a.chip:hover,button.chip:hover{border-color:var(--muted)}
 button.chip{cursor:pointer;color:var(--fg);font-family:var(--sans)}
@@ -213,11 +213,9 @@ nav i{width:1px;height:18px;background:var(--line);margin:0 4px;flex:none}
 
   <section id="projects">
     <h2>Selected projects</h2>
+    <!-- EDIT: add the repo link (make this card an <a class="proj" href="...">) and an architecture diagram when ready -->
     <a class="proj" href="https://github.com/08abhinav/kubernetes-observability">
-      <h3>Kubernetes Observability <span>GitHub ↗</span></h3>
-      <p>Deploying and monitoring Kubernetes workloads on AWS, with the infrastructure defined as code.</p>
-      <p class="demo"><b>Shows:</b> infrastructure provisioning, Kubernetes deployment, monitoring and observability, Infrastructure as Code.</p>
-      <div class="chips"><span class="chip">AWS EKS</span><span class="chip">Terraform</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">ECR</span></div>
+      <h3>AWS Kubernetes Observability <span>GitHub ↗</span></h3>\1
     </a>
     <a class="proj" href="https://github.com/08abhinav/croplink" target="_blank" rel="noopener">
       <h3>CropLink <span>GitHub ↗</span></h3>
@@ -320,7 +318,7 @@ getJSON('contributions.json',8000)
     document.getElementById('graph').hidden=true;
   });
 
-
+// Open source: latest 3 pull requests to repos you don't own
 (function(){
   var box=document.getElementById('oss');
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
