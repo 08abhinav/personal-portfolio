@@ -5,10 +5,16 @@ on:
     branches:
       - ci
       - portfolio
+    paths-ignore:
+      - '**/*.md'
+      - '.gitignore'
 
   pull_request:
     branches:
       - portfolio
+    paths-ignore:
+      - '**/*.md'
+      - '.gitignore'
 
 permissions:
   contents: read
