@@ -13,7 +13,7 @@ A little corner of the internet where I showcase what I build, what I'm learning
 
 ## Built with
 
-HTML · CSS · JavaScript · Go · Cobra · Nginx · AWS EC2
+HTML · CSS · JavaScript · Go · Nginx · AWS EC2
 
 The frontend is served by Nginx, while a Go backend powers the interactive CLI through an API.
 
